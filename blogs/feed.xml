@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Abinash's Blog</title>
+    <link>https://abinash.net/blogs/</link>
+    <description>Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.</description>
+    <lastBuildDate>Tue, 01 Dec 2026 21:05:40 +0000</lastBuildDate>
+    <language>en</language>
+    <image>
+      <url>https://abinash.net/blogs/assets/icons/og-default.png</url>
+      <title>Abinash's Blog</title>
+      <link>https://abinash.net/blogs/</link>
+    </image>
+    <atom:link href="https://abinash.net/blogs/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How They Made Me Hate the Team I Loved</title>
+      <link>https://abinash.net/blogs/how-they-made-me-hate-the-team-i-loved/</link>
+      <guid isPermaLink="true">https://abinash.net/blogs/how-they-made-me-hate-the-team-i-loved/</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Musings</category>
+      <description>From unconditional obsession to pure disgust - why I’m taking a sabbatical as an Indian cricket fan.</description>
+    </item>
+    <item>
+      <title>Adrift - I Think I Forgot How to Laugh</title>
+      <link>https://abinash.net/blogs/adrift-i-think-i-forgot-how-to-laugh/</link>
+      <guid isPermaLink="true">https://abinash.net/blogs/adrift-i-think-i-forgot-how-to-laugh/</guid>
+      <pubDate>Thu, 14 May 2026 00:00:00 +0000</pubDate>
+      <category>Musings</category>
+      <description>A quiet reflection on solitude, lost momentum, and the weight of trying to repay a parent's sacrifices.</description>
+    </item>
+    <item>
+      <title>Building neGPT: A Small Language Model on Northeast India Historical Data</title>
+      <link>https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/</link>
+      <guid isPermaLink="true">https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/</guid>
+      <pubDate>Sat, 14 Mar 2026 00:00:00 +0000</pubDate>
+      <category>Tech</category>
+      <description>An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block main %}
+<section class="hero">
+  <div class="wrap hero__inner">
+    <h1 class="hero__title">{{ site.tagline }}</h1>
+    <p class="hero__note">{{ site.tagline_note }}</p>
+
+    <div class="hero__filters" role="group" aria-label="Filter posts by category" data-filters>
+      <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">
+        {{ icon('all', 16) }}<span>All</span>
+      </button>
+      {% for category in site.categories %}
+      <button class="pill" type="button" data-filter="{{ category.key }}" aria-pressed="false">
+        {{ icon(category.icon, 16) }}<span>{{ category.label }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="posts">
+  <div class="toolbar">
+    <p class="toolbar__status" id="filter-status" aria-live="polite" data-status>
+      Showing all {{ total }} post{{ '' if total == 1 else 's' }}
+    </p>
+
+    <form class="search" role="search" data-search-form>
+      <label class="visually-hidden" for="q">Search posts by title or description</label>
+      <span class="search__icon" aria-hidden="true">{{ icon('search', 18) }}</span>
+      <input id="q" name="q" type="search" placeholder="Search posts…" autocomplete="off" data-search>
+      <button class="search__clear" type="button" aria-label="Clear search" hidden data-search-clear>
+        {{ icon('close', 16) }}
+      </button>
+    </form>
+  </div>
+
+  <div class="grid" data-grid>
+    {% for post in posts %}
+    <article class="card"
+             data-card
+             data-category="{{ post.category_key }}"
+             data-tags="{{ post.tags|join(' ') }}"
+             data-search="{{ post.search_text }}"
+             data-date="{{ post.date_iso }}">
+      <div class="card__top">
+        <span class="chip chip--{{ post.category_key }}">
+          {{ icon(post.category_icon, 14) }}<span>{{ post.category_label }}</span>
+        </span>
+        <time class="card__date" datetime="{{ post.date_iso }}">{{ post.date_human }}</time>
+      </div>
+
+      <h2 class="card__title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+      <p class="card__desc">{{ post.description }}</p>
+
+      <div class="card__foot">
+        <span class="card__read">{{ post.reading_time }} min read</span>
+        <a class="btn btn--primary card__btn" href="{{ post.url }}">
+          Read {{ icon('arrow-right', 16) }}
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="empty" data-empty hidden>
+    <p class="empty__title">Nothing here yet.</p>
+    <p class="empty__text">No posts match <strong data-empty-term></strong>.</p>
+    <button class="btn btn--ghost" type="button" data-empty-reset>Clear filters</button>
+  </div>
+</section>
+{% endblock %}

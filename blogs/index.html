@@ -1,203 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Directory</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        body {
-            background-color: #ffffff;
-            color: #0044cc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            padding: 40px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+  <script>
+    /* Set the theme before the first paint so there is no flash. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('ab-theme') || 'system';
+        var dark = pref === 'dark' ||
+          (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 
-        header {
-            margin-bottom: 40px;
-            text-align: center;
-        }
+  <title>Abinash&#39;s Blog — Writings &amp; Thoughts</title>
+  <meta name="description" content="Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.">
+  <link rel="canonical" href="https://abinash.net/blogs/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Abinash Pradhan">
+<meta name="keywords" content="Tech, Non-Tech, Musings">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abinash&#39;s Blog">
+  <meta property="og:title" content="Abinash&#39;s Blog — Writings &amp; Thoughts">
+  <meta property="og:description" content="Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.">
+  <meta property="og:url" content="https://abinash.net/blogs/">
+  <meta property="og:image" content="https://abinash.net/blogs/assets/icons/og-default.png">
+  <meta property="og:image:alt" content="Abinash&#39;s Blog — Writings &amp; Thoughts">
+  <meta property="og:locale" content="en_IN">
 
-        h1 {
-            font-size: 2.5rem;
-            color: #0033aa;
-            margin-bottom: 10px;
-        }
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abinash&#39;s Blog — Writings &amp; Thoughts">
+  <meta name="twitter:description" content="Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.">
+  <meta name="twitter:image" content="https://abinash.net/blogs/assets/icons/og-default.png">
 
-        p.subtitle {
-            font-size: 1.1rem;
-            color: #0066ff;
-        }
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Abinash&#39;s Blog" href="feed.xml">
+  <link rel="stylesheet" href="style.css?v=d138fd8165">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 
-        .category-section {
-            margin-bottom: 50px;
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://abinash.net/blogs/#website",
+      "url": "https://abinash.net/blogs/",
+      "name": "Abinash's Blog",
+      "alternateName": "Abinash's Blog",
+      "description": "Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Abinash Pradhan",
+        "url": "https://abinash.net/"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://abinash.net/blogs/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://abinash.net/blogs/#blog",
+      "url": "https://abinash.net/blogs/",
+      "name": "Abinash's Blog",
+      "description": "Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.",
+      "inLanguage": "en",
+      "blogPost": [
+        {
+          "@type": "BlogPosting",
+          "headline": "How They Made Me Hate the Team I Loved",
+          "url": "https://abinash.net/blogs/how-they-made-me-hate-the-team-i-loved/",
+          "datePublished": "2026-12-01",
+          "description": "From unconditional obsession to pure disgust - why I’m taking a sabbatical as an Indian cricket fan."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Adrift - I Think I Forgot How to Laugh",
+          "url": "https://abinash.net/blogs/adrift-i-think-i-forgot-how-to-laugh/",
+          "datePublished": "2026-05-14",
+          "description": "A quiet reflection on solitude, lost momentum, and the weight of trying to repay a parent's sacrifices."
+        },
+        {
+          "@type": "BlogPosting",
+          "headline": "Building neGPT: A Small Language Model on Northeast India Historical Data",
+          "url": "https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/",
+          "datePublished": "2026-03-14",
+          "description": "An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data."
         }
-
-        .category-title {
-            font-size: 1.8rem;
-            color: #002288;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #0066ff;
-            padding-bottom: 8px;
-            display: inline-block;
-        }
-
-        /* Swipeable Cards Container */
-        .card-carousel {
-            display: flex;
-            gap: 20px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 10px 5px 20px 5px;
-            -webkit-overflow-scrolling: touch;
-            /* Hide scrollbar for clean UI */
-            scrollbar-width: thin;
-            scrollbar-color: #0066ff #f0f4ff;
-        }
-
-        .card-carousel::-webkit-scrollbar {
-            height: 6px;
-        }
-
-        .card-carousel::-webkit-scrollbar-track {
-            background: #f0f4ff;
-            border-radius: 3px;
-        }
-
-        .card-carousel::-webkit-scrollbar-thumb {
-            background-color: #0066ff;
-            border-radius: 3px;
-        }
-
-        /* Card Component */
-        .card {
-            flex: 0 0 300px;
-            scroll-snap-align: start;
-            border: 2px solid #0066ff;
-            border-radius: 12px;
-            padding: 24px;
-            background-color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.15);
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-            color: #0033aa;
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: #0055dd;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        .card a {
-            display: inline-block;
-            text-decoration: none;
-            color: #ffffff;
-            background-color: #0066ff;
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-weight: 600;
-            text-align: center;
-            transition: background-color 0.2s ease;
-        }
-
-        .card a:hover {
-            background-color: #0044cc;
-        }
-
-        @media (max-width: 600px) {
-            .card {
-                flex: 0 0 85%;
-            }
-        }
-    </style>
+      ]
+    }
+  ]
+}</script>
 </head>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="./">Abinash&#39;s Blog</a>
 
-    <header>
-        <h1>Writing & Thoughts</h1>
-        <p class="subtitle">Swipe through categories to read posts</p>
-    </header>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+              aria-label="Open menu" data-nav-toggle>
+        <span class="nav-toggle__icon" data-nav-icon="menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle__icon" data-nav-icon="close" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span>
+      </button>
 
-    <!-- Tech Section -->
-    <section class="category-section">
-        <h2 class="category-title">Tech</h2>
-        <div class="card-carousel">
-            <div class="card">
-                <h3>neGPT</h3>
-                <p>An exploration into custom-built generative models and lightweight LLM architectures.</p>
-                <a href="https://abinash.net/blogs/negpt/" target="_blank" rel="noopener">Read Post &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Thinking Machines</h3>
-                <p>Reflections on artificial general intelligence, consciousness, and machine reasoning limits.</p>
-                <a href="#">Read Post &rarr;</a>
-            </div>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li>
+            <a href="https://abinash.net"
+rel="noopener">Home</a>
+          </li>
+          <li>
+            <a href="https://abinash.net/about/"
+rel="noopener">About</a>
+          </li>
+          <li>
+            <a href="https://abinash.net/projects/"
+rel="noopener">Projects</a>
+          </li>
+        </ul>
+
+        <div class="theme-switch" data-theme-switch hidden>
+          <button class="theme-switch__toggle" type="button" aria-haspopup="true" aria-expanded="false"
+                  aria-label="Choose colour theme" title="Colour theme" data-theme-toggle>
+            <span data-theme-current><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg></span>
+          </button>
+          <div class="theme-switch__menu" role="menu" aria-label="Colour theme" data-theme-menu hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>System</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4 5.2 18.8"/></svg><span>Light</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>Dark</span>
+            </button>
+          </div>
         </div>
-    </section>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Non-Tech Section -->
-    <!-- <section class="category-section">
-        <h2 class="category-title">Non-Tech</h2>
-        <div class="card-carousel">
-            <div class="card">
-                <h3>The Art of Slow Coffee</h3>
-                <p>Why ritualistic morning pour-overs change how you approach productivity and focus.</p>
-                <a href="#">Read Post &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Urban Trail Notes</h3>
-                <p>Observations from walking 20,000 steps through quiet neighborhood streets.</p>
-                <a href="#">Read Post &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>Analogue Photography</h3>
-                <p>Why 35mm film forces better intentionality compared to digital burst modes.</p>
-                <a href="#">Read Post &rarr;</a>
-            </div>
-        </div>
-    </section> -->
+  <main id="main">
+<section class="hero">
+  <div class="wrap hero__inner">
+    <h1 class="hero__title">Writings &amp; Thoughts</h1>
+    <p class="hero__note">swipe through categories to read posts</p>
 
-    <!-- Musings Section -->
-    <section class="category-section">
-        <h2 class="category-title">Musings</h2>
-        <div class="card-carousel">
-            <div class="card">
-                <h3>Adrift</h3>
-                <p>A philosophical reflection on floating through uncertain transitions and finding anchor points.</p>
-                <a href="https://abinash.net/blogs/adrift/" target="_blank" rel="noopener">Read Post &rarr;</a>
-            </div>
-            <div class="card">
-                <h3>How They Made Me Hate the Team I Loved</h3>
-                <p>From unconditional obsession to pure disgust—why I’m taking a sabbatical as an Indian cricket fan.
-                </p>
-                <a href="https://abinash.net/blogs/how-they-made-me-hate-the-team-i-loved/">Read Post &rarr;</a>
-            </div>
-        </div>
-    </section>
+    <div class="hero__filters" role="group" aria-label="Filter posts by category" data-filters>
+      <button class="pill is-active" type="button" data-filter="all" aria-pressed="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>All</span>
+      </button>
+      <button class="pill" type="button" data-filter="tech" aria-pressed="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7.5 4.5 12 9 16.5"/><path d="m15 7.5 4.5 4.5L15 16.5"/></svg><span>Tech</span>
+      </button>
+      <button class="pill" type="button" data-filter="non-tech" aria-pressed="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8.5h11.5V14a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8.5Z"/><path d="M15.5 10h1.75a2.75 2.75 0 0 1 0 5.5H15.5"/><path d="M7.5 3.5v2M11 3.5v2"/></svg><span>Non-Tech</span>
+      </button>
+      <button class="pill" type="button" data-filter="musings" aria-pressed="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 4.5c-7 0-11 3.5-12.5 9L6 19l5.5-1c5.5-1.5 8-5.5 8-13.5Z"/><path d="M14 10 6 19"/></svg><span>Musings</span>
+      </button>
+    </div>
+  </div>
+</section>
 
+<section class="wrap section" id="posts">
+  <div class="toolbar">
+    <p class="toolbar__status" id="filter-status" aria-live="polite" data-status>
+      Showing all 3 posts
+    </p>
+
+    <form class="search" role="search" data-search-form>
+      <label class="visually-hidden" for="q">Search posts by title or description</label>
+      <span class="search__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
+      <input id="q" name="q" type="search" placeholder="Search posts…" autocomplete="off" data-search>
+      <button class="search__clear" type="button" aria-label="Clear search" hidden data-search-clear>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="grid" data-grid>
+    <article class="card"
+             data-card
+             data-category="musings"
+             data-tags="cricket indian-cricket opinion personal musings"
+             data-search="how they made me hate the team i loved from unconditional obsession to pure disgust - why i’m taking a sabbatical as an indian cricket fan. musings cricket indian-cricket opinion personal musings"
+             data-date="2026-12-01">
+      <div class="card__top">
+        <span class="chip chip--musings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 4.5c-7 0-11 3.5-12.5 9L6 19l5.5-1c5.5-1.5 8-5.5 8-13.5Z"/><path d="M14 10 6 19"/></svg><span>Musings</span>
+        </span>
+        <time class="card__date" datetime="2026-12-01">Dec 1, 2026</time>
+      </div>
+
+      <h2 class="card__title"><a href="how-they-made-me-hate-the-team-i-loved/">How They Made Me Hate the Team I Loved</a></h2>
+      <p class="card__desc">From unconditional obsession to pure disgust - why I’m taking a sabbatical as an Indian cricket fan.</p>
+
+      <div class="card__foot">
+        <span class="card__read">12 min read</span>
+        <a class="btn btn--primary card__btn" href="how-they-made-me-hate-the-team-i-loved/">
+          Read <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="card"
+             data-card
+             data-category="musings"
+             data-tags="personal reflections life solitude"
+             data-search="adrift - i think i forgot how to laugh a quiet reflection on solitude, lost momentum, and the weight of trying to repay a parent&#39;s sacrifices. musings personal reflections life solitude"
+             data-date="2026-05-14">
+      <div class="card__top">
+        <span class="chip chip--musings">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 4.5c-7 0-11 3.5-12.5 9L6 19l5.5-1c5.5-1.5 8-5.5 8-13.5Z"/><path d="M14 10 6 19"/></svg><span>Musings</span>
+        </span>
+        <time class="card__date" datetime="2026-05-14">May 14, 2026</time>
+      </div>
+
+      <h2 class="card__title"><a href="adrift-i-think-i-forgot-how-to-laugh/">Adrift - I Think I Forgot How to Laugh</a></h2>
+      <p class="card__desc">A quiet reflection on solitude, lost momentum, and the weight of trying to repay a parent&#39;s sacrifices.</p>
+
+      <div class="card__foot">
+        <span class="card__read">1 min read</span>
+        <a class="btn btn--primary card__btn" href="adrift-i-think-i-forgot-how-to-laugh/">
+          Read <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+    <article class="card"
+             data-card
+             data-category="tech"
+             data-tags="nlp language-models deep-learning northeast-india projects"
+             data-search="building negpt: a small language model on northeast india historical data an introduction to building negpt, a small domain-specific language model trained from scratch on northeast india historical data. tech nlp language-models deep-learning northeast-india projects"
+             data-date="2026-03-14">
+      <div class="card__top">
+        <span class="chip chip--tech">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7.5 4.5 12 9 16.5"/><path d="m15 7.5 4.5 4.5L15 16.5"/></svg><span>Tech</span>
+        </span>
+        <time class="card__date" datetime="2026-03-14">Mar 14, 2026</time>
+      </div>
+
+      <h2 class="card__title"><a href="building-negpt-a-small-language-model-on-northeast-india-historical-data/">Building neGPT: A Small Language Model on Northeast India Historical Data</a></h2>
+      <p class="card__desc">An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.</p>
+
+      <div class="card__foot">
+        <span class="card__read">1 min read</span>
+        <a class="btn btn--primary card__btn" href="building-negpt-a-small-language-model-on-northeast-india-historical-data/">
+          Read <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" data-empty hidden>
+    <p class="empty__title">Nothing here yet.</p>
+    <p class="empty__text">No posts match <strong data-empty-term></strong>.</p>
+    <button class="btn btn--ghost" type="button" data-empty-reset>Clear filters</button>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="wordmark wordmark--footer" href="./">Abinash&#39;s Blog</a>
+      <p class="site-footer__note">Abinash&#39;s Blog · Writings &amp; Thoughts</p>
+
+      <ul class="social" aria-label="Elsewhere">
+        <li>
+          <a href="https://x.com/" aria-label="Abinash on X" title="Abinash on X"
+rel="me noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></a>
+        </li>
+        <li>
+          <a href="https://abinash.net/" aria-label="abinash.net" title="abinash.net"
+rel="me noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5Z"/></svg></a>
+        </li>
+        <li>
+          <a href="mailto:contact@abinash.net" aria-label="Email Abinash" title="Email Abinash"
+><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></a>
+        </li>
+      </ul>
+
+      <p class="copyright">© 2026 Abinash Pradhan</p>
+    </div>
+  </footer>
+
+  <script src="theme.js?v=d138fd8165" defer></script>
 </body>
-
 </html>

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-post{% endblock %}
+
+{% block main %}
+<article class="post">
+  <div class="wrap post__head">
+    <a class="backlink" href="{{ home_url }}">{{ icon('arrow-left', 16) }} All posts</a>
+
+    <span class="chip chip--{{ post.category_key }}">
+      {{ icon(post.category_icon, 14) }}<span>{{ post.category_label }}</span>
+    </span>
+
+    <h1 class="post__title">{{ post.title }}</h1>
+    <p class="post__lead">{{ post.description }}</p>
+
+    <div class="byline">
+      <span class="avatar" aria-hidden="true">{{ site.author.initials }}</span>
+      <div class="byline__text">
+        <span class="byline__name">{{ site.author.name }}</span>
+        <span class="byline__meta">
+          <time datetime="{{ post.date_iso }}">{{ post.date_long }}</time>
+          <span aria-hidden="true">·</span>
+          <span>{{ post.reading_time }} min read</span>
+        </span>
+      </div>
+    </div>
+
+    {% if post.tags %}
+    <ul class="tags" aria-label="Tags">
+      {% for tag in post.tags %}
+      <li><a class="tag" href="{{ home_url }}?tag={{ tag|urlencode }}" rel="tag">#{{ tag }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if post.toc_html %}
+    <details class="toc" open>
+      <summary>{{ icon('chevron-down', 16) }} On this page</summary>
+      {{ post.toc_html|safe }}
+    </details>
+    {% endif %}
+  </div>
+
+  <div class="wrap post__body">
+    {% if post.cover_url %}
+    <figure class="post__cover">
+      <img src="{{ root }}{{ post.cover_url }}" alt="{{ post.cover_alt or post.title }}" width="1200" height="630">
+    </figure>
+    {% endif %}
+
+    <div class="prose">{{ post.body_html|safe }}</div>
+
+    <div class="post__actions">
+      <a class="btn btn--primary" href="{{ post.share_url }}" target="_blank" rel="noopener noreferrer">
+        {{ icon('x', 16) }} Share on X
+      </a>
+      <a class="btn btn--ghost" href="{{ home_url }}">{{ icon('arrow-left', 16) }} All posts</a>
+    </div>
+
+    {% if post.older or post.newer %}
+    <nav class="postnav" aria-label="More posts">
+      {% if post.older %}
+      <a class="postnav__item postnav__item--prev" href="{{ root }}{{ post.older.slug }}/" rel="prev">
+        <span class="postnav__dir">{{ icon('arrow-left', 14) }} Previous</span>
+        <span class="postnav__title">{{ post.older.title }}</span>
+      </a>
+      {% endif %}
+      {% if post.newer %}
+      <a class="postnav__item postnav__item--next" href="{{ root }}{{ post.newer.slug }}/" rel="next">
+        <span class="postnav__dir">Next {{ icon('arrow-right', 14) }}</span>
+        <span class="postnav__title">{{ post.newer.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

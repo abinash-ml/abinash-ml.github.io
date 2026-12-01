@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    /* Set the theme before the first paint so there is no flash. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('ab-theme') || 'system';
+        var dark = pref === 'dark' ||
+          (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <title>Building neGPT: A Small Language Model on Northeast India Historical Data — Abinash&#39;s Blog</title>
+  <meta name="description" content="An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.">
+  <link rel="canonical" href="https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Abinash Pradhan">
+<meta name="keywords" content="Tech, nlp, language-models, deep-learning, northeast-india, projects">
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abinash&#39;s Blog">
+  <meta property="og:title" content="Building neGPT: A Small Language Model on Northeast India Historical Data">
+  <meta property="og:description" content="An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.">
+  <meta property="og:url" content="https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/">
+  <meta property="og:image" content="https://abinash.net/blogs/assets/images/negpt-cover.webp">
+  <meta property="og:image:alt" content="Building neGPT: A Small Language Model on Northeast India Historical Data">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-03-14">
+  <meta property="article:section" content="Tech">
+<meta property="article:tag" content="nlp">
+<meta property="article:tag" content="language-models">
+<meta property="article:tag" content="deep-learning">
+<meta property="article:tag" content="northeast-india">
+<meta property="article:tag" content="projects">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Building neGPT: A Small Language Model on Northeast India Historical Data">
+  <meta name="twitter:description" content="An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.">
+  <meta name="twitter:image" content="https://abinash.net/blogs/assets/images/negpt-cover.webp">
+
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Abinash&#39;s Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../style.css?v=d138fd8165">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/"
+      },
+      "url": "https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/",
+      "headline": "Building neGPT: A Small Language Model on Northeast India Historical Data",
+      "description": "An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.",
+      "datePublished": "2026-03-14",
+      "dateModified": "2026-03-14",
+      "inLanguage": "en",
+      "articleSection": "Tech",
+      "keywords": "nlp, language-models, deep-learning, northeast-india, projects",
+      "wordCount": 299,
+      "timeRequired": "PT1M",
+      "author": {
+        "@type": "Person",
+        "name": "Abinash Pradhan",
+        "url": "https://abinash.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Abinash's Blog",
+        "url": "https://abinash.net/blogs/"
+      },
+      "image": "https://abinash.net/blogs/assets/images/negpt-cover.webp",
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://abinash.net/blogs/#blog"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Abinash's Blog",
+          "item": "https://abinash.net/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Building neGPT: A Small Language Model on Northeast India Historical Data",
+          "item": "https://abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body class="page-post">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="../">Abinash&#39;s Blog</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+              aria-label="Open menu" data-nav-toggle>
+        <span class="nav-toggle__icon" data-nav-icon="menu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="nav-toggle__icon" data-nav-icon="close" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li>
+            <a href="https://abinash.net"
+rel="noopener">Home</a>
+          </li>
+          <li>
+            <a href="https://abinash.net/about/"
+rel="noopener">About</a>
+          </li>
+          <li>
+            <a href="https://abinash.net/projects/"
+rel="noopener">Projects</a>
+          </li>
+        </ul>
+
+        <div class="theme-switch" data-theme-switch hidden>
+          <button class="theme-switch__toggle" type="button" aria-haspopup="true" aria-expanded="false"
+                  aria-label="Choose colour theme" title="Colour theme" data-theme-toggle>
+            <span data-theme-current><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg></span>
+          </button>
+          <div class="theme-switch__menu" role="menu" aria-label="Colour theme" data-theme-menu hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>System</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4 5.2 18.8"/></svg><span>Light</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="post">
+  <div class="wrap post__head">
+    <a class="backlink" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/></svg> All posts</a>
+
+    <span class="chip chip--tech">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7.5 4.5 12 9 16.5"/><path d="m15 7.5 4.5 4.5L15 16.5"/></svg><span>Tech</span>
+    </span>
+
+    <h1 class="post__title">Building neGPT: A Small Language Model on Northeast India Historical Data</h1>
+    <p class="post__lead">An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data.</p>
+
+    <div class="byline">
+      <span class="avatar" aria-hidden="true">AP</span>
+      <div class="byline__text">
+        <span class="byline__name">Abinash Pradhan</span>
+        <span class="byline__meta">
+          <time datetime="2026-03-14">March 14, 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>1 min read</span>
+        </span>
+      </div>
+    </div>
+
+    <ul class="tags" aria-label="Tags">
+      <li><a class="tag" href="../?tag=nlp" rel="tag">#nlp</a></li>
+      <li><a class="tag" href="../?tag=language-models" rel="tag">#language-models</a></li>
+      <li><a class="tag" href="../?tag=deep-learning" rel="tag">#deep-learning</a></li>
+      <li><a class="tag" href="../?tag=northeast-india" rel="tag">#northeast-india</a></li>
+      <li><a class="tag" href="../?tag=projects" rel="tag">#projects</a></li>
+    </ul>
+
+  </div>
+
+  <div class="wrap post__body">
+    <figure class="post__cover">
+      <img src="../assets/images/negpt-cover.webp" alt="A minimalist diagram representing a small language model trained on historical texts" width="1200" height="630">
+    </figure>
+
+    <div class="prose"><p>I have been wanting to understand GPTs not just at a surface level, but from the inside out — how they are built, how they are trained, and what really happens between raw text and generated output.</p>
+<p>After studying from Andrej Karpathy’s material, I decided that the best way to truly learn the intricacies of GPT-style models was to build one around a domain that genuinely interests me. That is how neGPT started.</p>
+<p>For now, neGPT is a small language model project built on a historical data corpus focused on Northeast India. The idea is to work with domain-specific text and use this project as a practical way to understand the full pipeline behind language models — from data collection and preprocessing to training, evaluation, inference, and eventually deployment.</p>
+<p>At this stage, this post is an introduction to the project rather than the full technical write-up.</p>
+<p>In the detailed write-up that I will publish later, I plan to cover the entire process step by step, including:</p>
+<ul>
+<li>how I came up with the project idea</li>
+<li>why I chose Northeast India historical data as the corpus</li>
+<li>how I collected and prepared the dataset</li>
+<li>preprocessing and tokenization</li>
+<li>model design and training setup</li>
+<li>experiments, challenges, and observations</li>
+<li>inference and output generation</li>
+<li>deployment and future improvements</li>
+</ul>
+<p>The goal of this project is not just to build a small domain-specific language model, but also to deeply learn how GPT-like systems work in practice by implementing and experimenting with them myself.</p>
+<p>I will keep updating this as the project progresses, and later publish a complete end-to-end account of the journey from concept to deployment.</p>
+<p>Thank you for reading. If you found this blog useful or enjoyed reading it, you can buy me a coffee here: <a target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/abinashpradhan">Buy me a coffee</a></p></div>
+
+    <div class="post__actions">
+      <a class="btn btn--primary" href="https://twitter.com/intent/tweet?text=Building%20neGPT%3A%20A%20Small%20Language%20Model%20on%20Northeast%20India%20Historical%20Data&amp;url=https%3A//abinash.net/blogs/building-negpt-a-small-language-model-on-northeast-india-historical-data/" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg> Share on X
+      </a>
+      <a class="btn btn--ghost" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12h-15"/><path d="m10.5 6-6 6 6 6"/></svg> All posts</a>
+    </div>
+
+    <nav class="postnav" aria-label="More posts">
+      <a class="postnav__item postnav__item--next" href="../adrift-i-think-i-forgot-how-to-laugh/" rel="next">
+        <span class="postnav__dir">Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></span>
+        <span class="postnav__title">Adrift - I Think I Forgot How to Laugh</span>
+      </a>
+    </nav>
+  </div>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="wordmark wordmark--footer" href="../">Abinash&#39;s Blog</a>
+      <p class="site-footer__note">Abinash&#39;s Blog · Writings &amp; Thoughts</p>
+
+      <ul class="social" aria-label="Elsewhere">
+        <li>
+          <a href="https://x.com/" aria-label="Abinash on X" title="Abinash on X"
+rel="me noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg></a>
+        </li>
+        <li>
+          <a href="https://abinash.net/" aria-label="abinash.net" title="abinash.net"
+rel="me noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5Z"/></svg></a>
+        </li>
+        <li>
+          <a href="mailto:contact@abinash.net" aria-label="Email Abinash" title="Email Abinash"
+><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg></a>
+        </li>
+      </ul>
+
+      <p class="copyright">© 2026 Abinash Pradhan</p>
+    </div>
+  </footer>
+
+  <script src="../theme.js?v=d138fd8165" defer></script>
+</body>
+</html>

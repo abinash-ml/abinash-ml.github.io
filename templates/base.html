@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script>
+    /* Set the theme before the first paint so there is no flash. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('ab-theme') || 'system';
+        var dark = pref === 'dark' ||
+          (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <title>{% block title %}{{ page.title }}{% endblock %}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="{{ site.author.name }}">
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords }}">{% endif %}
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="{{ page.og_type }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page.og_title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.canonical }}">
+  <meta property="og:image" content="{{ page.og_image }}">
+  <meta property="og:image:alt" content="{{ page.og_title }}">
+  <meta property="og:locale" content="en_IN">
+  {% if post %}
+  <meta property="article:published_time" content="{{ post.date_iso }}">
+  <meta property="article:section" content="{{ post.category_label }}">
+  {% for tag in post.tags %}<meta property="article:tag" content="{{ tag }}">
+  {% endfor %}
+  {% endif %}
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.og_title }}">
+  <meta name="twitter:description" content="{{ page.description }}">
+  <meta name="twitter:image" content="{{ page.og_image }}">
+
+  <link rel="icon" href="{{ root }}assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ root }}assets/icons/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.blog_name }}" href="{{ root }}feed.xml">
+  <link rel="stylesheet" href="{{ root }}style.css?v={{ site.asset_version }}">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+
+  <script type="application/ld+json">{{ page.jsonld|safe }}</script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="wordmark" href="{{ home_url }}">{{ site.blog_name }}</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+              aria-label="Open menu" data-nav-toggle>
+        <span class="nav-toggle__icon" data-nav-icon="menu">{{ icon('menu') }}</span>
+        <span class="nav-toggle__icon" data-nav-icon="close" hidden>{{ icon('close') }}</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          {% for item in site.nav %}
+          <li>
+            <a href="{{ item.href or home_url }}"
+               {% if item.href and item.href.startswith('http') %}rel="noopener"{% endif %}
+               {% if item.href is none %}aria-current="page"{% endif %}>{{ item.label }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <div class="theme-switch" data-theme-switch hidden>
+          <button class="theme-switch__toggle" type="button" aria-haspopup="true" aria-expanded="false"
+                  aria-label="Choose colour theme" title="Colour theme" data-theme-toggle>
+            <span data-theme-current>{{ icon('monitor') }}</span>
+          </button>
+          <div class="theme-switch__menu" role="menu" aria-label="Colour theme" data-theme-menu hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system">
+              {{ icon('monitor', 16) }}<span>System</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+              {{ icon('sun', 16) }}<span>Light</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+              {{ icon('moon', 16) }}<span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <a class="wordmark wordmark--footer" href="{{ home_url }}">{{ site.blog_name }}</a>
+      <p class="site-footer__note">{{ site.name }} · {{ site.tagline }}</p>
+
+      <ul class="social" aria-label="Elsewhere">
+        {% for item in site.social %}
+        <li>
+          <a href="{{ item.href }}" aria-label="{{ item.label }}" title="{{ item.label }}"
+             {% if item.href.startswith('http') %}rel="me noopener"{% endif %}>{{ icon(item.key) }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <p class="copyright">© {{ site.year }} {{ site.author.name }}</p>
+    </div>
+  </footer>
+
+  <script src="{{ root }}theme.js?v={{ site.asset_version }}" defer></script>
+</body>
+</html>
