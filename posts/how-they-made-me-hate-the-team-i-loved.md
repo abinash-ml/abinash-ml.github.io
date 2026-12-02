@@ -6,6 +6,7 @@ category: Musings
 description: "From unconditional obsession to pure disgust - why I’m taking a sabbatical as an Indian cricket fan."
 slug: how-they-made-me-hate-the-team-i-loved
 published: true
+dropcap: true
 cover: images/a_stadium_at_night.jpg
 cover_alt: "A cricket stadium at dusk"
 tags: [cricket, indian-cricket, opinion, personal, musings]

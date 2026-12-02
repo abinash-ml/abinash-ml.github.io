@@ -1468,7 +1468,7 @@ a:hover {
   }
 }
 /* Optional drop cap — turn on with DROP_CAP = True in config.py */
-.has-dropcap .prose > p:first-of-type::first-letter {
+ .prose.has-dropcap > p:first-of-type::first-letter {
   float: left;
   margin-top: 0.06em;
   padding-right: 0.07em;

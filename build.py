@@ -31,6 +31,14 @@ from icons import icon
 # ==========================================================================
 
 
+# Every frontmatter field the build understands. Anything else is reported as
+# a warning, because a silent typo (dropcaps:, cover-image:) is a wasted hour.
+KNOWN_FIELDS = {
+    "title", "date", "updated", "category", "description", "slug", "published",
+    "cover", "cover_alt", "tags", "seo_title", "seo_description", "dropcap",
+}
+
+
 class BuildError(Exception):
     """A problem with a post file that the writer needs to fix."""
 
@@ -62,6 +70,7 @@ class Post:
     published: bool = True
     tags: list[str] = field(default_factory=list)
     updated: date | None = None
+    dropcap: bool | None = None
     cover_url: str | None = None
     cover_abs: str | None = None
     cover_alt: str | None = None
@@ -87,6 +96,11 @@ class Post:
     @property
     def date_long(self) -> str:
         return f"{self.date:%B} {self.date.day}, {self.date.year}"
+
+    @property
+    def drop_cap(self) -> bool:
+        """A per-post `dropcap:` wins; otherwise the site default from config.py."""
+        return cfg.DROP_CAP if self.dropcap is None else self.dropcap
 
     @property
     def date_modified(self) -> date:
@@ -310,6 +324,16 @@ def parse_post(path: Path) -> Post:
     text = path.read_text(encoding="utf-8")
     meta, body = split_frontmatter(text, path)
 
+    for key in meta:
+        if key not in KNOWN_FIELDS:
+            print(f"  ! {rel(path)}: unknown frontmatter field {key!r} — ignored.",
+                  file=sys.stderr)
+
+    for key in meta:
+        if key not in KNOWN_FIELDS:
+            print(f"  ! {rel(path)}: unknown frontmatter field {key!r} — ignored.",
+                  file=sys.stderr)
+
     problems: list[str] = []
     title = str(meta.get("title") or "").strip()
     if not title:
@@ -324,8 +348,9 @@ def parse_post(path: Path) -> Post:
 
     post_date = parse_date(meta.get("date"), path)
     updated = parse_date(meta.get("updated"), path) if meta.get("updated") else None
+    dropcap_meta = meta.get("dropcap")
+    dropcap = parse_bool(dropcap_meta) if dropcap_meta is not None else None
     category = resolve_category(meta.get("category"), path)
-
     slug = str(meta.get("slug") or "").strip()
     if slug:
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
@@ -366,6 +391,7 @@ def parse_post(path: Path) -> Post:
         tags=parse_tags(meta.get("tags"), path),
         published=parse_bool(meta.get("published"), default=True),
         updated=updated,
+        dropcap=dropcap,
         cover_url=cover_url,
         cover_abs=cover_abs,
         cover_alt=str(meta.get("cover_alt") or "").strip() or None,
