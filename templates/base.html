@@ -57,7 +57,7 @@
   <script type="application/ld+json">{{ page.jsonld|safe }}</script>
   {% block head_extra %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
+<body class="{% block body_class %}{% endblock %}{% if site.drop_cap %} has-dropcap{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -109,7 +109,7 @@
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <a class="wordmark wordmark--footer" href="{{ home_url }}">{{ site.blog_name }}</a>
-      <p class="site-footer__note">{{ site.name }} · {{ site.tagline }}</p>
+      <p class="site-footer__note">{{ site.tagline }}</p>
 
       <ul class="social" aria-label="Elsewhere">
         {% for item in site.social %}

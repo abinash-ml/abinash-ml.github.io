@@ -1,7 +1,7 @@
 ---
 title: "Building neGPT: A Small Language Model on Northeast India Historical Data"
 date: 2026-03-14
-updated: 2026-03-14
+updated: 2026-03-15
 category: tech
 description: "An introduction to building neGPT, a small domain-specific language model trained from scratch on Northeast India historical data."
 slug: building-negpt-a-small-language-model-on-northeast-india-historical-data

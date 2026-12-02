@@ -61,6 +61,7 @@ class Post:
     reading_time: int
     published: bool = True
     tags: list[str] = field(default_factory=list)
+    updated: date | None = None
     cover_url: str | None = None
     cover_abs: str | None = None
     cover_alt: str | None = None
@@ -71,8 +72,8 @@ class Post:
     canonical: str = ""
     share_url: str = ""
     search_text: str = ""
-    newer: "Post | None" = None   # the post published after this one
-    older: "Post | None" = None   # the post published before this one
+    newer: "Post | None" = None  # the post published after this one
+    older: "Post | None" = None  # the post published before this one
 
     # -- template helpers --------------------------------------------------
     @property
@@ -86,6 +87,19 @@ class Post:
     @property
     def date_long(self) -> str:
         return f"{self.date:%B} {self.date.day}, {self.date.year}"
+
+    @property
+    def date_modified(self) -> date:
+        return self.updated or self.date
+
+    @property
+    def date_modified_iso(self) -> str:
+        return self.date_modified.isoformat()
+
+    @property
+    def updated_long(self) -> str:
+        d = self.date_modified
+        return f"{d:%B} {d.day}, {d.year}"
 
     @property
     def category_key(self) -> str:
@@ -106,11 +120,19 @@ class Post:
     @property
     def meta_description(self) -> str:
         text = self.seo_description or self.description
-        return text if len(text) <= cfg.TRUNCATE_DESCRIPTION else text[: cfg.TRUNCATE_DESCRIPTION - 1].rstrip() + "…"
+        return (
+            text
+            if len(text) <= cfg.TRUNCATE_DESCRIPTION
+            else text[: cfg.TRUNCATE_DESCRIPTION - 1].rstrip() + "…"
+        )
 
     @property
     def keywords(self) -> str:
-        return ", ".join([self.category_label, *self.tags]) if self.tags else self.category_label
+        return (
+            ", ".join([self.category_label, *self.tags])
+            if self.tags
+            else self.category_label
+        )
 
 
 # ==========================================================================
@@ -130,7 +152,9 @@ def split_frontmatter(text: str, path: Path) -> tuple[dict, str]:
     try:
         meta = yaml.safe_load(match.group(1)) or {}
     except yaml.YAMLError as exc:
-        raise BuildError(f"{rel(path)}: the frontmatter is not valid YAML — {exc}") from exc
+        raise BuildError(
+            f"{rel(path)}: the frontmatter is not valid YAML — {exc}"
+        ) from exc
     except ValueError as exc:
         # PyYAML raises a plain ValueError for an impossible date such as 2026-13-45
         raise BuildError(
@@ -138,8 +162,10 @@ def split_frontmatter(text: str, path: Path) -> tuple[dict, str]:
             "Check that 'date:' is a real date written as YYYY-MM-DD."
         ) from exc
     if not isinstance(meta, dict):
-        raise BuildError(f"{rel(path)}: the frontmatter must be a set of 'key: value' lines.")
-    return meta, text[match.end():]
+        raise BuildError(
+            f"{rel(path)}: the frontmatter must be a set of 'key: value' lines."
+        )
+    return meta, text[match.end() :]
 
 
 def parse_date(value, path: Path) -> date:
@@ -188,11 +214,15 @@ def parse_tags(value, path: Path) -> list[str]:
 def resolve_category(value, path: Path) -> dict:
     if value is None or not str(value).strip():
         options = ", ".join(c["label"] for c in cfg.CATEGORIES)
-        raise BuildError(f"{rel(path)}: missing required field 'category'. Use one of: {options}.")
+        raise BuildError(
+            f"{rel(path)}: missing required field 'category'. Use one of: {options}."
+        )
     needle = re.sub(r"[\s_]+", "-", str(value).strip().lower())
     for category in cfg.CATEGORIES:
         names = {category["key"], category["label"].lower().replace(" ", "-")}
-        names |= {re.sub(r"[\s_]+", "-", a.lower()) for a in category.get("aliases", [])}
+        names |= {
+            re.sub(r"[\s_]+", "-", a.lower()) for a in category.get("aliases", [])
+        }
         if needle in names:
             return category
     options = ", ".join(c["label"] for c in cfg.CATEGORIES)
@@ -200,7 +230,9 @@ def resolve_category(value, path: Path) -> dict:
 
 
 def slugify(text: str) -> str:
-    ascii_text = unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode()
+    ascii_text = (
+        unicodedata.normalize("NFKD", str(text)).encode("ascii", "ignore").decode()
+    )
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", ascii_text).strip("-").lower()
     return slug or "post"
 
@@ -215,7 +247,11 @@ def render_markdown(text: str) -> tuple[str, str]:
     md = markdown.Markdown(
         extensions=["extra", "sane_lists", "codehilite", "toc"],
         extension_configs={
-            "codehilite": {"css_class": "highlight", "guess_lang": False, "linenums": False},
+            "codehilite": {
+                "css_class": "highlight",
+                "guess_lang": False,
+                "linenums": False,
+            },
             "toc": {"toc_depth": "2-3", "permalink": False},
         },
         output_format="html",
@@ -257,7 +293,9 @@ def enhance_html(html_out: str) -> str:
         href = match.group(1)
         if href.startswith(cfg.SITE_URL) or "rel=" in match.group(0):
             return match.group(0)
-        return match.group(0).replace("<a ", '<a target="_blank" rel="noopener noreferrer" ', 1)
+        return match.group(0).replace(
+            "<a ", '<a target="_blank" rel="noopener noreferrer" ', 1
+        )
 
     html_out = re.sub(r'<a href="(https?://[^"]+)"', link_attrs, html_out)
     return html_out
@@ -278,11 +316,14 @@ def parse_post(path: Path) -> Post:
         problems.append("missing required field 'title'")
     description = str(meta.get("description") or "").strip()
     if not description:
-        problems.append("missing required field 'description' (one or two sentences for the card and the SEO tags)")
+        problems.append(
+            "missing required field 'description' (one or two sentences for the card and the SEO tags)"
+        )
     if problems:
         raise BuildError(f"{rel(path)}: " + "; ".join(problems) + ".")
 
     post_date = parse_date(meta.get("date"), path)
+    updated = parse_date(meta.get("updated"), path) if meta.get("updated") else None
     category = resolve_category(meta.get("category"), path)
 
     slug = str(meta.get("slug") or "").strip()
@@ -299,8 +340,16 @@ def parse_post(path: Path) -> Post:
     cover = meta.get("cover")
     if cover:
         cover = str(cover).strip()
-        cover_url = cover if cover.startswith(("http://", "https://")) else "assets/" + cover.lstrip("/")
-        cover_abs = cover if cover.startswith(("http://", "https://")) else urljoin(cfg.SITE_URL, cover_url)
+        cover_url = (
+            cover
+            if cover.startswith(("http://", "https://"))
+            else "assets/" + cover.lstrip("/")
+        )
+        cover_abs = (
+            cover
+            if cover.startswith(("http://", "https://"))
+            else urljoin(cfg.SITE_URL, cover_url)
+        )
 
     body_html, toc_html = render_markdown(body)
     plain = re.sub(r"<[^>]+>", " ", body_html)
@@ -316,11 +365,16 @@ def parse_post(path: Path) -> Post:
         slug=slug,
         tags=parse_tags(meta.get("tags"), path),
         published=parse_bool(meta.get("published"), default=True),
+        updated=updated,
         cover_url=cover_url,
         cover_abs=cover_abs,
         cover_alt=str(meta.get("cover_alt") or "").strip() or None,
         seo_title=(str(meta["seo_title"]).strip() if meta.get("seo_title") else None),
-        seo_description=(str(meta["seo_description"]).strip() if meta.get("seo_description") else None),
+        seo_description=(
+            str(meta["seo_description"]).strip()
+            if meta.get("seo_description")
+            else None
+        ),
         body_html=body_html,
         toc_html=toc_html,
         word_count=word_count,
@@ -329,7 +383,10 @@ def parse_post(path: Path) -> Post:
     post.url = f"{slug}/"
     post.canonical = urljoin(cfg.SITE_URL, post.url)
     post.share_url = (
-        "https://twitter.com/intent/tweet?text=" + quote(post.title) + "&url=" + quote(post.canonical)
+        "https://twitter.com/intent/tweet?text="
+        + quote(post.title)
+        + "&url="
+        + quote(post.canonical)
     )
     post.search_text = " ".join(
         [post.title, post.description, post.category_label, *post.tags]
@@ -370,7 +427,9 @@ def site_context() -> dict:
         "tagline": cfg.SITE_TAGLINE,
         "tagline_note": cfg.SITE_TAGLINE_NOTE,
         "author": cfg.AUTHOR,
-        "year": cfg.COPYRIGHT_YEAR,
+        "year": cfg.COPYRIGHT_YEAR or date.today().year,
+        "show_cover_in_article": cfg.SHOW_COVER_IN_ARTICLE,
+        "drop_cap": cfg.DROP_CAP,
         "language": cfg.LANGUAGE,
         "nav": cfg.NAV,
         "social": cfg.SOCIAL,
@@ -399,7 +458,9 @@ def build() -> int:
     errors: list[str] = []
 
     if not files:
-        errors.append(f"no Markdown files in {rel(cfg.POSTS_DIR)}/ — add at least one .md file.")
+        errors.append(
+            f"no Markdown files in {rel(cfg.POSTS_DIR)}/ — add at least one .md file."
+        )
 
     for path in files:
         try:
@@ -407,7 +468,9 @@ def build() -> int:
         except BuildError as exc:
             errors.append(str(exc))
         except Exception as exc:  # noqa: BLE001 - a bad file must not kill the run
-            errors.append(f"{rel(path)}: unexpected error — {exc.__class__.__name__}: {exc}")
+            errors.append(
+                f"{rel(path)}: unexpected error — {exc.__class__.__name__}: {exc}"
+            )
 
     # -- 2. slugs must be unique (two files can slugify to the same name) ---
     seen: dict[str, Path] = {}
@@ -468,10 +531,17 @@ def build() -> int:
                 "alternateName": cfg.BLOG_NAME,
                 "description": cfg.SITE_DESCRIPTION,
                 "inLanguage": cfg.LANGUAGE,
-                "publisher": {"@type": "Person", "name": cfg.AUTHOR["name"], "url": cfg.AUTHOR["url"]},
+                "publisher": {
+                    "@type": "Person",
+                    "name": cfg.AUTHOR["name"],
+                    "url": cfg.AUTHOR["url"],
+                },
                 "potentialAction": {
                     "@type": "SearchAction",
-                    "target": {"@type": "EntryPoint", "urlTemplate": cfg.SITE_URL + "?q={search_term_string}"},
+                    "target": {
+                        "@type": "EntryPoint",
+                        "urlTemplate": cfg.SITE_URL + "?q={search_term_string}",
+                    },
                     "query-input": "required name=search_term_string",
                 },
             },
@@ -532,10 +602,12 @@ def build() -> int:
                     "headline": post.title,
                     "description": post.meta_description,
                     "datePublished": post.date_iso,
-                    "dateModified": post.date_iso,
+                    "dateModified": post.date_modified_iso,
                     "inLanguage": cfg.LANGUAGE,
                     "articleSection": post.category_label,
-                    "keywords": ", ".join(post.tags) if post.tags else post.category_label,
+                    "keywords": (
+                        ", ".join(post.tags) if post.tags else post.category_label
+                    ),
                     "wordCount": post.word_count,
                     "timeRequired": f"PT{post.reading_time}M",
                     "author": {
@@ -543,15 +615,32 @@ def build() -> int:
                         "name": cfg.AUTHOR["name"],
                         "url": cfg.AUTHOR["url"],
                     },
-                    "publisher": {"@type": "Organization", "name": cfg.SITE_NAME, "url": cfg.SITE_URL},
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": cfg.SITE_NAME,
+                        "url": cfg.SITE_URL,
+                    },
                     "image": post.cover_abs or site["default_og"],
-                    "isPartOf": {"@type": "Blog", "@id": urljoin(cfg.SITE_URL, "#blog")},
+                    "isPartOf": {
+                        "@type": "Blog",
+                        "@id": urljoin(cfg.SITE_URL, "#blog"),
+                    },
                 },
                 {
                     "@type": "BreadcrumbList",
                     "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": cfg.BLOG_NAME, "item": cfg.SITE_URL},
-                        {"@type": "ListItem", "position": 2, "name": post.title, "item": post.canonical},
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": cfg.BLOG_NAME,
+                            "item": cfg.SITE_URL,
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": post.title,
+                            "item": post.canonical,
+                        },
                     ],
                 },
             ],
@@ -595,7 +684,7 @@ def build() -> int:
     ]
     for post in published:
         sitemap.append(
-            f"  <url><loc>{post.canonical}</loc><lastmod>{post.date_iso}</lastmod>"
+            f"  <url><loc>{post.canonical}</loc><lastmod>{post.date_modified_iso}</lastmod>"
             f"<changefreq>monthly</changefreq><priority>0.8</priority></url>"
         )
     sitemap.append("</urlset>")
@@ -603,13 +692,17 @@ def build() -> int:
 
     write(
         "robots.txt",
-        "User-agent: *\nAllow: /\n\nSitemap: " + urljoin(cfg.SITE_URL, "sitemap.xml") + "\n",
+        "User-agent: *\nAllow: /\n\nSitemap: "
+        + urljoin(cfg.SITE_URL, "sitemap.xml")
+        + "\n",
     )
 
     items = []
     last_build_date = format_datetime(datetime.now(timezone.utc))
     for post in published:
-        pub_date = datetime.combine(post.date, datetime.min.time()).strftime("%a, %d %b %Y 00:00:00 +0000")
+        pub_date = datetime.combine(post.date, datetime.min.time()).strftime(
+            "%a, %d %b %Y 00:00:00 +0000"
+        )
         items.append(
             "    <item>\n"
             f"      <title>{xml_escape(post.title)}</title>\n"
@@ -642,12 +735,16 @@ def build() -> int:
 
     # -- 9. report ---------------------------------------------------------
     drafts = len(posts) - len(published)
-    print(f"\n✓ Built {len(published)} post{'s' if len(published) != 1 else ''} → {rel(cfg.OUTPUT_DIR)}/")
+    print(
+        f"\n✓ Built {len(published)} post{'s' if len(published) != 1 else ''} → {rel(cfg.OUTPUT_DIR)}/"
+    )
     for post in published:
         print(f"    {post.category_label:<9} {post.slug}/")
     if drafts:
         print(f"  ({drafts} unpublished post{'s' if drafts != 1 else ''} skipped)")
-    print(f"\n  Open {rel(cfg.OUTPUT_DIR)}/index.html, or serve it with:  python -m http.server -d blogs\n")
+    print(
+        f"\n  Open {rel(cfg.OUTPUT_DIR)}/index.html, or serve it with:  python -m http.server -d blogs\n"
+    )
     return 0
 
 

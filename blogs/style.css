@@ -1467,3 +1467,22 @@ a:hover {
     color: #555;
   }
 }
+/* Optional drop cap — turn on with DROP_CAP = True in config.py */
+.has-dropcap .prose > p:first-of-type::first-letter {
+  float: left;
+  margin-top: 0.06em;
+  padding-right: 0.07em;
+  font-family: var(--font-serif);
+  font-size: 3.35em;
+  font-weight: 700;
+  line-height: 0.94;
+  color: var(--blue-deep);
+}
+
+@media print {
+  .has-dropcap .prose > p:first-of-type::first-letter {
+    float: none;
+    font-size: inherit;
+    color: inherit;
+  }
+}

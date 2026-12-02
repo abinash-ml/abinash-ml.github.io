@@ -34,7 +34,15 @@ AUTHOR = {
     "url": "https://abinash.net/",
 }
 
-COPYRIGHT_YEAR = 2026
+# The footer copyright year. 
+COPYRIGHT_YEAR = None
+
+# Show the cover image at the top of an article page? It is *always* used for
+# the social card (og:image / twitter:image) whether or not it is shown here.
+SHOW_COVER_IN_ARTICLE = False
+
+# A large decorative first letter on the opening paragraph of every article.
+DROP_CAP = False
 
 # Fallback social card (1200 x 630) used when a post has no cover image.
 DEFAULT_OG_IMAGE = "assets/icons/og-default.png"

@@ -20,6 +20,12 @@
         <span class="byline__name">{{ site.author.name }}</span>
         <span class="byline__meta">
           <time datetime="{{ post.date_iso }}">{{ post.date_long }}</time>
+          {% if post.updated %}
+          <span aria-hidden="true">·</span>
+          <span class="byline__updated">Updated
+            <time datetime="{{ post.date_modified_iso }}">{{ post.updated_long }}</time>
+          </span>
+          {% endif %}
           <span aria-hidden="true">·</span>
           <span>{{ post.reading_time }} min read</span>
         </span>
@@ -43,7 +49,7 @@
   </div>
 
   <div class="wrap post__body">
-    {% if post.cover_url %}
+    {% if site.show_cover_in_article and post.cover_url %}
     <figure class="post__cover">
       <img src="{{ root }}{{ post.cover_url }}" alt="{{ post.cover_alt or post.title }}" width="1200" height="630">
     </figure>

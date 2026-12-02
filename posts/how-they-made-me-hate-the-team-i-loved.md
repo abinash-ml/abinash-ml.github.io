@@ -1,7 +1,7 @@
 ---
 title: "How They Made Me Hate the Team I Loved"
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 category: Musings
 description: "From unconditional obsession to pure disgust - why I’m taking a sabbatical as an Indian cricket fan."
 slug: how-they-made-me-hate-the-team-i-loved
