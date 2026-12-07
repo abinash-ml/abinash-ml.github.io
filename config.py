@@ -95,5 +95,10 @@ CATEGORIES = [
 # --------------------------------------------------------------------------
 # Generator behaviour
 # --------------------------------------------------------------------------
-READING_WPM = 200      # words per minute, for the reading-time estimate
+# Heading above the footnote list at the end of an article.
+# Set it to "Notes", "Sources" or "Further reading" if you prefer.
+REFERENCES_TITLE = "References"
+
+READING_WPM = 200      
+
 TRUNCATE_DESCRIPTION = 200   # characters, used for <meta name="description">

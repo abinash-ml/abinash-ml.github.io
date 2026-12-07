@@ -271,7 +271,7 @@ def render_markdown(text: str) -> tuple[str, str]:
         output_format="html",
     )
     html_out = md.convert(text)
-    return enhance_html(html_out), render_toc(md.toc_tokens)
+    return wrap_references(enhance_html(html_out)), render_toc(md.toc_tokens)
 
 
 def render_toc(tokens: list[dict]) -> str:
@@ -285,6 +285,48 @@ def render_toc(tokens: list[dict]) -> str:
         parts.append("</li>")
     parts.append("</ul>")
     return "".join(parts)
+
+
+FOOTNOTE_OPEN = '<div class="footnote">'
+
+
+def wrap_references(html_out: str) -> str:
+    """Turn Markdown's footnote block into a proper "References" section.
+
+    Markdown writes `<div class="footnote"><hr><ol>…</ol></div>` wherever the
+    `[^label]:` definitions sit. This replaces that block with a titled
+    <section>, keeping the list and its back-links exactly as generated.
+    """
+    start = html_out.find(FOOTNOTE_OPEN)
+    if start == -1:
+        return html_out
+
+    # Find the matching </div>, counting nested divs in case a note contains one.
+    depth = 0
+    index = start
+    while True:
+        open_at = html_out.find("<div", index)
+        close_at = html_out.find("</div>", index)
+        if close_at == -1:
+            return html_out                      # malformed: leave it untouched
+        if open_at != -1 and open_at < close_at:
+            depth += 1
+            index = open_at + 4
+        else:
+            depth -= 1
+            index = close_at + 6
+            if depth == 0:
+                end = index
+                break
+
+    inner = html_out[start + len(FOOTNOTE_OPEN):end - len("</div>")]
+    inner = re.sub(r"^\s*<hr\s*/?>\s*", "", inner)      # drop the separator rule
+    title = xml_escape(cfg.REFERENCES_TITLE)
+    section = (
+        '<section class="references" aria-labelledby="references-title">'
+        f'<h2 id="references-title">{title}</h2>{inner}</section>'
+    )
+    return html_out[:start] + section + html_out[end:]
 
 
 def enhance_html(html_out: str) -> str:
