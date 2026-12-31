@@ -4,7 +4,7 @@
     <title>Abinash's Blog</title>
     <link>https://abinash.net/blogs/</link>
     <description>Abinash Pradhan writes about technology, the non-technical world around it, and the occasional musing in between.</description>
-    <lastBuildDate>Mon, 07 Dec 2026 09:08:08 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 15:16:11 +0000</lastBuildDate>
     <language>en</language>
     <image>
       <url>https://abinash.net/blogs/assets/icons/og-default.png</url>
@@ -12,6 +12,14 @@
       <link>https://abinash.net/blogs/</link>
     </image>
     <atom:link href="https://abinash.net/blogs/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Before 2027 Begins</title>
+      <link>https://abinash.net/blogs/before-2027-begins/</link>
+      <guid isPermaLink="true">https://abinash.net/blogs/before-2027-begins/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Musings</category>
+      <description>A personal reflection on where I stand at the end of 2026, the experiences that shaped me, and the ambitions, expectations and uncertainties I carry into 2027.</description>
+    </item>
     <item>
       <title>How They Made Me Hate the Team I Loved</title>
       <link>https://abinash.net/blogs/how-they-made-me-hate-the-team-i-loved/</link>
