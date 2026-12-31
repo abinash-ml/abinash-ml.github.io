@@ -10,12 +10,12 @@ cover: "images/before-2027-begins.png"
 cover_alt: "An open journal beside a window overlooking a quiet landscape at the beginning of a new day."
 tags: [personal, reflections, 2027, life, goals]
 ---
-![image](/assets/images/before-2027-begins.png)
 I believe the final few days of a year should be the time to pause and look back at how the year passed by. Perhaps the year is nothing more than a number representing an arbitrary division of time, but the prospect of another year beginning provides an opportunity to take stock of where one is, how far I have come, and what lies ahead.
 
 As 2026 draws to a close, I find myself doing precisely that. It has been a year that turned out quite differently from what I had envisioned. Had really good plans, some opportunities came along, and then circumstances changed so fast that I could hardly have anticipated them.  
 
 So, before the year 2027 begins, I thought it would be worthwhile to put some effort in penning some of these thoughts, and I could look back to see where I am standing when the year comes to an end. I want to write a record of where I stand today, what the past year has been like, what I wish to change, and what I hope the next twelve months will bring.
+![An open journal beside a window](../assets/images/before-2027-begins.png)
 
 ## Where I Stand Today
 
