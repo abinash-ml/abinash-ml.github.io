@@ -6,7 +6,7 @@ description: "A personal reflection on where I stand at the end of 2026, the exp
 slug: before-2027-begins
 published: true
 dropcap: true
-cover: "/assets/images/before-2027-begins.png"
+cover: "images/before-2027-begins.png"
 cover_alt: "An open journal beside a window overlooking a quiet landscape at the beginning of a new day."
 tags: [personal, reflections, 2027, life, goals]
 ---
