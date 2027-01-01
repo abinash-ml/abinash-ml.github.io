@@ -55,6 +55,17 @@
   <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 
   <script type="application/ld+json">{{ page.jsonld|safe }}</script>
+
+  {% if site.ga_id %}
+  <!-- Google Analytics (GA4). The ID is set in config.py → GA_MEASUREMENT_ID. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_id }}');
+  </script>
+  {% endif %}
   {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">

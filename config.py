@@ -99,6 +99,7 @@ CATEGORIES = [
 # Set it to "Notes", "Sources" or "Further reading" if you prefer.
 REFERENCES_TITLE = "References"
 
-READING_WPM = 200      
+READING_WPM = 200
+GA_MEASUREMENT_ID = "G-JXFCYE2PSN"
 
 TRUNCATE_DESCRIPTION = 200   # characters, used for <meta name="description">

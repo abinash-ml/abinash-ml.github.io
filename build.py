@@ -503,6 +503,7 @@ def site_context() -> dict:
         "social": cfg.SOCIAL,
         "categories": cfg.CATEGORIES,
         "default_og": urljoin(cfg.SITE_URL, cfg.DEFAULT_OG_IMAGE),
+        "ga_id": cfg.GA_MEASUREMENT_ID,
         "asset_version": asset_version(),
     }
 
